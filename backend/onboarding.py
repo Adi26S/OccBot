@@ -43,5 +43,24 @@ def handle_onboarding(message: str):
 def maybe_nudge():
     if not onboarding_complete() and not user_state["nudged"]:
         user_state["nudged"] = True
-        return "By the way, completing signup helps me tailor answers better 🙂"
+        return "I don’t have that information from Occams Advisory."
+    
     return None
+
+
+def looks_like_onboarding_input(message: str) -> bool:
+    msg = message.strip()
+
+    # email
+    if "@" in msg and "." in msg:
+        return True
+
+    # phone
+    if msg.isdigit() and 10 <= len(msg) <= 13:
+        return True
+
+    # name (single word, alphabet only)
+    if msg.isalpha() and len(msg.split()) == 1:
+        return True
+
+    return False

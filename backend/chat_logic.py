@@ -1,4 +1,10 @@
 import json
+import re
+
+def normalize_text(text: str) -> str:
+    # remove extra whitespace
+    text = re.sub(r"\s+", " ", text)
+    return text.strip()
 
 STOPWORDS = {
     "what", "does", "do", "is", "are",
@@ -9,7 +15,11 @@ STOPWORDS = {
 with open("knowledge.json", "r", encoding="utf-8") as f:
     data = json.load(f)
 
-CHUNKS = [c["text"] for c in data["chunks"]]
+CHUNKS = [
+    re.sub(r"\s+", " ", c["text"]).strip()
+    for c in data["chunks"]
+    if len(c["text"].strip()) > 80
+]
 
 
 def clean_question_words(question: str):
